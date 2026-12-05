@@ -1,8 +1,8 @@
 // app/courses/[id]/page.tsx
 
 import Link from 'next/link';
-import LikeButton from '../../components/LikeButton';
-import CourseNotes from '../../components/CourseNotes';
+import LikeButton from '../../../components/LikeButton';
+import CourseNotes from '../../../components/CourseNotes';
 
 interface CourseDetail {
   name: string;

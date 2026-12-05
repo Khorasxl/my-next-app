@@ -1,4 +1,6 @@
 // app/posts/page.tsx
+import Link from 'next/link';
+
 interface Post {
   id: number;
   title: string;
@@ -21,18 +23,21 @@ export default async function PostsPage() {
       </h1>
       <div className="space-y-4 max-w-2xl">
         {posts.map((post: Post) => (
-          <article
+          <Link
             key={post.id}
-            className="p-5 bg-white rounded-lg border border-gray-200 shadow-sm"
+            href={`/posts/${post.id}`}
+            className="block p-5 bg-white rounded-lg border border-gray-200 shadow-sm hover:border-blue-400 hover:shadow-md transition"
           >
-            <span className="text-xs text-gray-400 font-mono">#{post.id}</span>
-            <h2 className="text-lg font-bold text-blue-800 mt-1 mb-2">
-              {post.title}
-            </h2>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              {post.body.slice(0, 120)}...
-            </p>
-          </article>
+            <article>
+              <span className="text-xs text-gray-400 font-mono">#{post.id}</span>
+              <h2 className="text-lg font-bold text-blue-800 mt-1 mb-2">
+                {post.title}
+              </h2>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {post.body.slice(0, 120)}...
+              </p>
+            </article>
+          </Link>
         ))}
       </div>
     </main>
