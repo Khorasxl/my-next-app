@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { Suspense, useEffect, useMemo, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
-import type { ExternalItem } from '@/lib/external';
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import type { ExternalItem } from "@/lib/external";
 
 function BlogSpaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const initialSource: 'products' | 'news' =
-    searchParams.get('source') === 'news' ? 'news' : 'products';
-  const initialQuery = searchParams.get('q') ?? '';
+  const initialSource: "products" | "news" =
+    searchParams.get("source") === "news" ? "news" : "products";
+  const initialQuery = searchParams.get("q") ?? "";
 
-  const [source, setSource] = useState<'products' | 'news'>(initialSource);
+  const [source, setSource] = useState<"products" | "news">(initialSource);
   const [query, setQuery] = useState<string>(initialQuery);
   const [items, setItems] = useState<ExternalItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -31,16 +31,16 @@ function BlogSpaContent() {
       });
   }, [source]);
 
-  function updateUrl(nextSource: 'products' | 'news', nextQuery: string) {
+  function updateUrl(nextSource: "products" | "news", nextQuery: string) {
     const params = new URLSearchParams();
-    params.set('source', nextSource);
+    params.set("source", nextSource);
     if (nextQuery.trim()) {
-      params.set('q', nextQuery.trim());
+      params.set("q", nextQuery.trim());
     }
     router.replace(`/blog-spa?${params.toString()}`);
   }
 
-  function selectSource(nextSource: 'products' | 'news') {
+  function selectSource(nextSource: "products" | "news") {
     setSource(nextSource);
     updateUrl(nextSource, query);
   }
@@ -71,11 +71,11 @@ function BlogSpaContent() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => selectSource('products')}
+            onClick={() => selectSource("products")}
             className={`px-4 py-2 rounded-lg text-sm font-medium border cursor-pointer transition ${
-              source === 'products'
-                ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+              source === "products"
+                ? "bg-blue-900 text-white border-blue-900 shadow-sm"
+                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
             }`}
           >
             Products
@@ -83,11 +83,11 @@ function BlogSpaContent() {
 
           <button
             type="button"
-            onClick={() => selectSource('news')}
+            onClick={() => selectSource("news")}
             className={`px-4 py-2 rounded-lg text-sm font-medium border cursor-pointer transition ${
-              source === 'news'
-                ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+              source === "news"
+                ? "bg-blue-900 text-white border-blue-900 shadow-sm"
+                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
             }`}
           >
             News
@@ -105,7 +105,7 @@ function BlogSpaContent() {
           {query && (
             <button
               type="button"
-              onClick={() => handleQueryChange('')}
+              onClick={() => handleQueryChange("")}
               className="px-3 py-2 text-sm text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg cursor-pointer"
             >
               ล้าง
