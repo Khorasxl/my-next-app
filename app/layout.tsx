@@ -42,6 +42,9 @@ export default function RootLayout({
               <Link href="/blog-spa" className="hover:text-blue-300 transition-colors">
                 blog-spa
               </Link>
+              <Link href="/my-posts" className="hover:text-blue-300 transition-colors">
+                โพสต์ของฉัน
+              </Link>
               <Link href="/contact" className="hover:text-blue-300 transition-colors">
                 Contact
               </Link>

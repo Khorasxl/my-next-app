@@ -1,12 +1,15 @@
-// app/api/posts/route.ts
 import { cookies } from "next/headers";
-import { addCustomPost, getCustomPosts } from "@/lib/custom-posts";
+import { createPost, listPosts } from "@/lib/postService";
+import { withErrorHandling } from "@/lib/withErrorHandling";
 
-export async function GET() {
-  return Response.json({ posts: getCustomPosts() });
-}
+export const GET = withErrorHandling(async (request: Request) => {
+  const { searchParams } = new URL(request.url);
+  const search = searchParams.get("search") ?? "";
+  const posts = await listPosts(search);
+  return Response.json({ posts });
+});
 
-export async function POST(request: Request) {
+export const POST = withErrorHandling(async (request: Request) => {
   const cookieStore = await cookies();
   const session = cookieStore.get("session");
 
@@ -18,20 +21,6 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json();
-  const title = String(body.title ?? "").trim();
-  const source = body.source === "news" ? "news" : "products";
-  const summary = String(body.summary ?? "").trim();
-
-  if (title.length < 3 || summary.length < 10) {
-    return Response.json(
-      {
-        error:
-          "หัวข้อต้องมีอย่างน้อย 3 ตัวอักษร และเนื้อหาอย่างน้อย 10 ตัวอักษร",
-      },
-      { status: 400 },
-    );
-  }
-
-  const created = addCustomPost({ title, source, summary });
+  const created = await createPost(body);
   return Response.json({ ok: true, post: created }, { status: 201 });
-}
+});

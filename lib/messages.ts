@@ -1,25 +1,41 @@
-// lib/messages.ts
-export interface ContactMessage {
-  id: string;
+import { prisma } from "./prisma";
+
+export type MessageInput = {
   name: string;
+
   email: string;
+
   message: string;
-  createdAt: string;
+};
+
+export function addMessage({ name, email, message }: MessageInput) {
+  return prisma.message.create({ data: { name, email, message } });
 }
 
-// เก็บใน memory ไปก่อน - Week 9 จะเปลี่ยนเป็น PostgreSQL + Prisma
-const messages: ContactMessage[] = [];
+export function getMessages(search = "") {
+  return prisma.message.findMany({
+    where: search
+      ? {
+          OR: [
+            { name: { contains: search } },
 
-export function addMessage(data: Omit<ContactMessage, "id" | "createdAt">) {
-  const item: ContactMessage = {
-    id: crypto.randomUUID(),
-    createdAt: new Date().toISOString(),
-    ...data,
-  };
-  messages.push(item);
-  return item;
+            { message: { contains: search } },
+          ],
+        }
+      : undefined,
+
+    orderBy: { createdAt: "desc" },
+  });
 }
 
-export function getMessages() {
-  return messages;
+export function getMessageById(id: string) {
+  return prisma.message.findUnique({ where: { id } });
+}
+
+export function updateMessage(id: string, message: string) {
+  return prisma.message.update({ where: { id }, data: { message } });
+}
+
+export function deleteMessage(id: string) {
+  return prisma.message.delete({ where: { id } });
 }

@@ -7,5 +7,4 @@ export default function ContactPage() {
       <h1 className="text-2xl font-bold mb-4">ติดต่อเรา</h1>
       <ContactForm />
     </main>
-  );
-}
+  ); }
