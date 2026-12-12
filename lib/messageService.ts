@@ -1,7 +1,4 @@
-import { Prisma } from "@prisma/client";
-
 import { ValidationError } from "./errors";
-
 import * as MessageModel from "./messages";
 
 function requiredText(value: unknown, field: string) {
@@ -19,9 +16,7 @@ export function createMessage(body: unknown) {
 
   return MessageModel.addMessage({
     name: requiredText(data?.name, "ชื่อ"),
-
     email: requiredText(data?.email, "อีเมล"),
-
     message: requiredText(data?.message, "ข้อความ"),
   });
 }
@@ -34,23 +29,23 @@ export function getMessageById(id: string) {
   return MessageModel.getMessageById(id);
 }
 
-function isRecordNotFound(error: unknown) {
+function isRecordNotFound(error: unknown): boolean {
   return (
-    error instanceof Prisma.PrismaClientKnownRequestError &&
-    error.code === "P2025"
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: unknown }).code === "P2025"
   );
 }
 
 export async function editMessage(id: string, body: unknown) {
   const updates = body as { message?: unknown } | null;
-
   const message = requiredText(updates?.message, "ข้อความ");
 
   try {
     return await MessageModel.updateMessage(id, message);
   } catch (error) {
     if (isRecordNotFound(error)) return null;
-
     throw error;
   }
 }
@@ -58,11 +53,9 @@ export async function editMessage(id: string, body: unknown) {
 export async function removeMessage(id: string) {
   try {
     await MessageModel.deleteMessage(id);
-
     return true;
   } catch (error) {
     if (isRecordNotFound(error)) return false;
-
     throw error;
   }
 }

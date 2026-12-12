@@ -1,6 +1,5 @@
 // app/courses/[id]/page.tsx
-
-import Link from 'next/link';
+import { Suspense } from 'react';
 import LikeButton from '../../../components/LikeButton';
 import CourseNotes from '../../../components/CourseNotes';
 
@@ -10,7 +9,10 @@ interface CourseDetail {
   instructor: string;
 }
 
-// Record<string, CourseDetail> = object ที่ key เป็น string, value เป็น CourseDetail
+type Props = {
+  params: Promise<{ id: string }>;
+};
+
 const courseData: Record<string, CourseDetail> = {
   '0214213': {
     name: 'ชุดวิชากระบวนการออกแบบซอฟต์แวร์แนวใหม่',
@@ -34,12 +36,7 @@ const courseData: Record<string, CourseDetail> = {
   },
 };
 
-// ✨ TypeScript: กำหนด type ให้ params (รองรับ Next.js รุ่นใหม่ที่เป็น Promise)
-export default async function CourseDetail({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+async function CourseDetailView({ params }: Props) {
   const { id } = await params;
   const course = courseData[id];
 
@@ -60,7 +57,21 @@ export default async function CourseDetail({
       <div className="mt-6">
         <LikeButton />
       </div>
-      <CourseNotes courseId="{id}"/>
+      <CourseNotes courseId={id} />
     </main>
+  );
+}
+
+export default function CourseDetail({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <main className="p-12 text-gray-400">
+          กำลังโหลดข้อมูลรายวิชา...
+        </main>
+      }
+    >
+      <CourseDetailView params={params} />
+    </Suspense>
   );
 }
